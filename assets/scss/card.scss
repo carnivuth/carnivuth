@@ -11,8 +11,8 @@
   border-style: dashed;
   background-color: rgba($card-color,0.5);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
-  overflow: hidden;
   color: $card-color;
+  overflow: hidden;
   transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
   margin: 10px;
   padding: 1.5rem;
@@ -58,6 +58,18 @@
   padding: 0.5rem;
   align-items: center;
   justify-content: center;
+}
+.card-date-container{
+  display: flex;
+  flex-direction: row;
+
+}
+.card-date-start, .card-date-end{
+  color: $text;
+  font-weight: 0.01rem;
+  font-size: 1.0rem;
+  padding: 0.5rem;
+
 }
 
 
