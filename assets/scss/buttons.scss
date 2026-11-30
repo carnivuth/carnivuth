@@ -11,24 +11,26 @@
   text-decoration: none;
   padding: 0.5rem;
   border-radius: 5px;
+  border-style: dashed;
+  border-color: $card-color;
+  background-color: rgba($card-color,0.2);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
 }
 
 .button-next {
-  background-color: rgba($mocha-green,0.2);
-  color: $mocha-green;
+  color: $text-h;
 }
 
 .button-next:hover {
-  color: $mocha-green;
+  color: $link-hover;
   font-weight: bold;
 }
 
 .button-previous {
-  background-color: rgba($mocha-yellow,0.2);
-  color: $mocha-yellow;
+  color: $text-h;
 }
 
 .button-previous:hover {
-  color: $mocha-yellow;
+  color: $link-hover;
   font-weight: bold;
 }

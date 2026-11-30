@@ -1,54 +1,77 @@
 @import "catppucin-mocha.scss";
 
+.game {
+  border-width: 3px;
+  border-style: solid;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
 .game-image {
   height: auto;
   max-height: 30rem;
   max-width: 20rem;
   border-radius: 8px;
-  margin: 1rem;
   align-self: center;
 }
 
-.completed .game-image{
-  border-color: $mocha-green;
-  border-width: 3px;
-  border-style: solid;
-  border-radius: 8px;
+.completed {
+  background-color: $tip;
+  border-color: $tip;
+  figcaption{
+    color: $background;
+    text-align: center;
+    font-weight: bold;
+  }
 }
 
-.owned .game-image{
-  border-color: $mocha-blue;
-  border-width: 3px;
-  border-style: solid;
-  border-radius: 8px;
+.owned{
+  background-color: $cite;
+  border-color: $cite;
+  figcaption{
+    color: $background;
+    text-align: center;
+    font-weight: bold;
+  }
 }
 
-.abandoned .game-image{
-  border-color: $mocha-surface2;
-  border-width: 3px;
-  border-style: solid;
-  border-radius: 8px;
+.abandoned {
+  background-color: $abandoned;
+  border-color: $abandoned;
+  figcaption{
+    color: $background;
+    text-align: center;
+    font-weight: bold;
+  }
 }
 
-.playing .game-image{
-  border-color: $mocha-blue;
-  border-width: 3px;
-  border-style: solid;
-  border-radius: 8px;
+.playing{
+  background-color: $note;
+  border-color: $note;
+  figcaption{
+    color: $background;
+    text-align: center;
+    font-weight: bold;
+  }
 }
 
-.wishlisted .game-image{
-  border-color: $mocha-pink;
-  border-width: 3px;
-  border-style: solid;
-  border-radius: 8px;
+.wishlisted{
+  background-color: $wishlisted;
+  border-color: $wishlisted;
+  figcaption{
+    color: $background;
+    text-align: center;
+    font-weight: bold;
+  }
 }
 
-.shelved .game-image{
-  border-color: $mocha-yellow;
-  border-width: 3px;
-  border-style: solid;
-  border-radius: 8px;
+.shelved{
+  background-color: $warning;
+  border-color: $warning;
+  figcaption{
+    color: $background;
+    text-align: center;
+    font-weight: bold;
+  }
 }
-
-
