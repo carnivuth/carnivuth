@@ -6,7 +6,7 @@
 
 <h1 style="text-align: center;">Gaming Backlog</h1>
 
-<p style="text-align: center;">My gaming history, with some of my wishlists, played games, and thoughts about my playthroughs</p>
+<p class="games-subtitle">My gaming history, with some of my wishlists, played games, and thoughts about my playthroughs</p>
 
 <div class="games-container">
   <div class="games-filters-container" >
@@ -41,14 +41,14 @@
   <table id="games" class="games-table">
     <tr>
       <th>Name</th>
-      <th>backlog status</th>
-      <th>time to beat</th>
+      <th>Backlog status</th>
+      <th>Time to beat (hours)</th>
     </tr>
     {{range .Pages}}
-    <tr class="game {{range .Page.Params.backlog_statuses }} {{ lower (replaceRE " " "-" .) }} {{ end }} {{range .Page.Params.genres }} {{ lower (replaceRE " " "-" .) }} {{ end }}">
+    <tr onclick="window.location='{{ .Page.RelPermalink }}';" class="game {{range .Page.Params.backlog_statuses }} {{ lower (replaceRE " " "-" .) }} {{ end }} {{range .Page.Params.genres }} {{ lower (replaceRE " " "-" .) }} {{ end }}">
       <td>{{ .Title }}</td>
       <td>{{ range .Params.backlog_statuses }}{{ replaceRE " " "-" . }} {{ end }}</td>
-      <td>{{ .Params.time_to_beat.normally }}</td>
+      <td>{{ div ( cast.ToInt .Params.time_to_beat.normally) 3600 }}</td>
     </tr>
     {{ end }}
   </table>
