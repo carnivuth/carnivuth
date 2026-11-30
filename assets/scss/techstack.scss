@@ -9,10 +9,10 @@
   margin: 5rem;
   border-radius: 10px;
   border-style: dashed;
-  background-color: rgba($mocha-blue,0.2);
+  background-color: rgba($card-color,0.5);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
+  color: $card-color;
   overflow: hidden;
-  color: $mocha-blue;
   transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
 }
 
@@ -27,8 +27,8 @@
   padding: 0.2rem;
   border-radius: 3px;
   border-style: none;
-  border-color: $mocha-blue;
-  color: $mocha-blue;
+  border-color: $card-color;
+  color: $card-color;
   border-width: 1px;
   transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
 }

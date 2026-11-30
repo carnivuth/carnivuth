@@ -17,60 +17,60 @@
 }
 
 .completed {
-  background-color: $mocha-green;
-  border-color: $mocha-green;
+  background-color: $tip;
+  border-color: $tip;
   figcaption{
-    color: $mocha-base;
+    color: $background;
     text-align: center;
     font-weight: bold;
   }
 }
 
 .owned{
-  background-color: $mocha-maroon;
-  border-color: $mocha-maroon;
+  background-color: $cite;
+  border-color: $cite;
   figcaption{
-    color: $mocha-base;
+    color: $background;
     text-align: center;
     font-weight: bold;
   }
 }
 
 .abandoned {
-  background-color: $mocha-surface2;
-  border-color: $mocha-surface2;
+  background-color: $abandoned;
+  border-color: $abandoned;
   figcaption{
-    color: $mocha-base;
+    color: $background;
     text-align: center;
     font-weight: bold;
   }
 }
 
 .playing{
-  background-color: $mocha-blue;
-  border-color: $mocha-blue;
+  background-color: $note;
+  border-color: $note;
   figcaption{
-    color: $mocha-base;
+    color: $background;
     text-align: center;
     font-weight: bold;
   }
 }
 
 .wishlisted{
-  background-color: $mocha-pink;
-  border-color: $mocha-pink;
+  background-color: $wishlisted;
+  border-color: $wishlisted;
   figcaption{
-    color: $mocha-base;
+    color: $background;
     text-align: center;
     font-weight: bold;
   }
 }
 
 .shelved{
-  background-color: $mocha-yellow;
-  border-color: $mocha-yellow;
+  background-color: $warning;
+  border-color: $warning;
   figcaption{
-    color: $mocha-base;
+    color: $background;
     text-align: center;
     font-weight: bold;
   }

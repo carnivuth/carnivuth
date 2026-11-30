@@ -15,7 +15,6 @@
   max-height: 20rem;
   border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 4px 6px rgba($mocha-peach, 0.1);
 }
 
 .author-contact-container{
@@ -29,7 +28,6 @@
 }
 
 .author-contact-image{
-
   font-size: 1.2rem;
   margin: 5px;
   max-width: 10rem;
@@ -39,21 +37,19 @@
   padding: 0.2rem;
   border-radius: 3px;
   border-style: none;
-  border-color: $mocha-blue;
-  color: $mocha-blue;
   border-width: 1px;
   transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
 }
 
 .author-name {
-  color: $mocha-peach;
+  color: $text-h;
   margin-bottom: 2rem;
   text-align: center;
 }
 
 .author-headline {
   font-size: 1.25rem;
-  color: $mocha-teal;
+  color: $text-sub;
   text-align: center;
 }
 
@@ -66,7 +62,6 @@
 }
 
 @media (max-width: 640px) {
-
   .author-image img {
     width: 120px;
     height: 120px;
