@@ -1,7 +1,7 @@
 @import "catppucin-mocha.scss";
 
 .site-header {
-  background-color: rgba($mocha-blue, 0.25);
+  background-color: $header-background;
   top: 0;
   margin: 0;
   width: 100%;
@@ -41,26 +41,26 @@
   padding: 1rem;
   height: 2rem;
   font-size: 2rem;
-  color: $mocha-blue;
+  color: $text-h;
   text-decoration: none;
   font-weight: 500;
   transition: color 0.3s ease;
 }
 
 .header-nav-link:hover {
-  color: $mocha-teal;
+  color: $link-hover;
 }
 
 .header-site-logo {
   font-size: 1.5rem;
   font-weight: 700;
-  color: $mocha-blue;
+  color: $text-h;
   text-decoration: none;
   transition: color 0.3s ease;
 }
 
 .header-site-logo:hover {
-  color: $mocha-teal;
+  color: $link-hover;
 }
 
 

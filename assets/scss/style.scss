@@ -1,15 +1,5 @@
 @import "catppucin-mocha.scss";
 
-// element colors
-$background: $mocha-base;
-$text: $mocha-text;
-$text-h: $mocha-peach;
-$link-hover: $mocha-teal;
-$link: $mocha-blue;
-$buttons: $mocha-blue;
-$header: $mocha-overlay0;
-$transitions: $mocha-teal;
-
 html {
   font-size: 62.5%;
 }
@@ -31,9 +21,6 @@ body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background-image:
-    linear-gradient(rgba($mocha-teal,0.025) 2px, transparent 1px),
-    linear-gradient(90deg, rgba($mocha-teal,0.025) 2px, transparent 1px);
   background-size: 40px 40px;
   pointer-events: none;
   z-index: 0;
@@ -53,35 +40,27 @@ code {
   margin-bottom: .5rem;
   border-style: solid;
   padding: 0.2rem;
-  border-color: $mocha-overlay0;
-  background-color: rgba($mocha-overlay0,0.2);
-  text-wrap: wrap;
 }
 
 table {
-  border-color: $mocha-maroon;
-  border-radius: 10px;
-  border-style: dashed;
-  background-color: rgba($mocha-maroon,0.2);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
   padding: 1rem;
   overflow: hidden;
-  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
   margin: 10px;
-  th{
-    color: $mocha-maroon;
-  }
-}
-table:hover {
-  transform: translateY(-5px) translateX(-5px);
-  box-shadow: 0 6px 15px $mocha-peach; /* Blue shadow on hover */
-  background-color: rgba($mocha-peach,0.2);
-  border-color: $mocha-peach;
-  th{
-    color: $mocha-peach;
-  }
-}
+  text-align: center;
+  background-color: rgba($card-color,0.5);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
+  color: $card-color;
+  border-radius: 10px;
+  border-style: dashed;
 
+  th{
+    color: $text-h;
+  }
+  td{
+    color: $text;
+  }
+
+}
 
 h2 {
   font-size: 2.5rem;
@@ -100,82 +79,13 @@ p, ul, ol {
   margin-bottom: .8em;
   color: $text;
 }
-
-
-
-/* === Base Navbar Styling === */
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: $header;
-  color: $text;
-  padding: 0.75rem 2rem;
-  border: 0;
-  top: 0;
-  z-index: 1000;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-}
-
-/* === Logo === */
-.logo {
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-/* === Navigation Links === */
-.navbar-links {
-  display: flex;
-  gap: 1.5rem;
-}
-
-.navbar-links a {
-  color: $text;
+a {
+  color: $link;
   text-decoration: none;
   font-weight: 500;
   position: relative;
+}
+a:hover{
   transition: color 0.3s ease;
+  color: $link-hover;
 }
-
-/* Hover underline effect */
-.navbar-links a::after {
-  content: "";
-  left: 0;
-  bottom: -4px;
-  width: 0%;
-  height: 2px;
-  background-color: $transitions;
-  transition: width 0.3s ease;
-}
-
-.navbar-links a:hover {
-  color: $transitions;
-}
-
-.navbar-links a:hover::after {
-  width: 100%;
-}
-
-@media only screen and (max-width: 480px){
-
-  .nav-links {
-    display: none;
-    flex-direction: column;
-    background-color: $header;
-    position: absolute;
-    top: 60px;
-    right: 0;
-    width: 200px;
-    border-top: 1px solid #333;
-  }
-
-  .nav-links.active {
-    display: flex;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-}
-

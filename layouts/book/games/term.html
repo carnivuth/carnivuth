@@ -6,33 +6,51 @@
 
 <h1 style="text-align: center;">Gaming Backlog</h1>
 
-<p style="text-align: center;">My gaming history, with some of my wishlists, played games, and thoughts about my playthroughs</p>
+<p class="games-subtitle">My gaming history, with some of my wishlists, played games, and thoughts about my playthroughs</p>
 
-<div class="games-filters" >
-  <div class="games-filters-container">
-    <div id="filter-controls" class="games-filters-controls">
-      {{ range $k, $v := (.Site.Taxonomies.backlog_statuses) }}
+<div class="games-container">
+  <div class="games-filters-container" >
+    <div class="games-filters-backlog">
+        <h3>Backlog Status</h3>
+        {{ range $k, $v := (.Site.Taxonomies.backlog_statuses) }}
+        <label class="games-filters-label">
+          <input type="checkbox" checked onchange="filterItems()" class="backlog_status-filter games-filters-checkbox" data-filter="{{ replaceRE " " "-" $k }}">
+            {{ replaceRE " " "-" $k }}
+        </label>
+        {{ end }}
+    </div>
+    <div class="games-filters-backlog">
+        <h3>genres</h3>
+        {{ range $k, $v := (.Site.Taxonomies.genres) }}
+        <label class="games-filters-label">
+          <input type="checkbox" switch checked onchange="filterItems()" class="genre-filter games-filters-checkbox" data-filter="{{ replaceRE " " "-" $k }}">
+            {{ replaceRE " " "-" $k }}
+        </label>
+        {{ end }}
+    </div>
+    <div class="games-filters-buttons">
       <label class="games-filters-label">
-        <input type="checkbox" checked onchange="filterItems()" class="backlog_status-filter games-filters-checkbox" data-filter="{{ replaceRE " " "-" $k }}">
-          {{ replaceRE " " "-" $k }}
+        <input type="button" class="games-button" onclick="setAll(true)" value="All"/>
       </label>
-      {{ end }}
-      {{ range $k, $v := (.Site.Taxonomies.genres) }}
       <label class="games-filters-label">
-        <input type="checkbox" checked onchange="filterItems()" class="genre-filter games-filters-checkbox" data-filter="{{ replaceRE " " "-" $k }}">
-          {{ replaceRE " " "-" $k }}
+        <input type="button" class="games-button" onclick="setAll(false)" value="None"/>
       </label>
-      {{ end }}
     </div>
   </div>
 
-  <div class="games-filters-buttons">
-    <input type="button" class="games-filters-button" onclick="setAll(true)" value="All"/>
-    <input type="button" class="games-filters-button" onclick="setAll(false)" value="None"/>
-  </div>
-</div>
-
-<div class="games" id="games">
-  {{ partial "games" .Pages }}
+  <table id="games" class="games-table">
+    <tr>
+      <th>Name</th>
+      <th>Backlog status</th>
+      <th>Time to beat (hours)</th>
+    </tr>
+    {{range .Pages}}
+    <tr onclick="window.location='{{ .Page.RelPermalink }}';" class="game {{range .Page.Params.backlog_statuses }} {{ lower (replaceRE " " "-" .) }} {{ end }} {{range .Page.Params.genres }} {{ lower (replaceRE " " "-" .) }} {{ end }}">
+      <td>{{ .Title }}</td>
+      <td>{{ range .Params.backlog_statuses }}{{ replaceRE " " "-" . }} {{ end }}</td>
+      <td>{{ div ( cast.ToInt .Params.time_to_beat.normally) 3600 }}</td>
+    </tr>
+    {{ end }}
+  </table>
 </div>
 {{ end }}
